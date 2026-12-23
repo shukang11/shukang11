@@ -5,7 +5,27 @@
 </picture>
 
 <!-- SHELF:START -->
-- [**photo-cull**](https://github.com/shukang11/photo-cull) — 本地暗房选片工具，连拍分组、键盘快审，不删原片 / Local-first photo culling tool.
-- [**genealogy-app**](https://github.com/shukang11/genealogy-app) — 单文件 family.toml 族谱编译器，输出离线 HTML 与 PDF / Single-file TOML genealogy compiler.
-- [**hexagrams-learning-web**](https://github.com/shukang11/hexagrams-learning-web) — 周易起卦与研习静态站 / I Ching hexagram study web app.
+<a href="https://github.com/shukang11/photo-cull">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/photo-cull-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/cards/photo-cull-light.svg" />
+    <img alt="photo-cull" src="./assets/cards/photo-cull-light.svg" width="100%" />
+  </picture>
+</a>
+
+<a href="https://github.com/shukang11/genealogy-app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/genealogy-app-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/cards/genealogy-app-light.svg" />
+    <img alt="genealogy-app" src="./assets/cards/genealogy-app-light.svg" width="100%" />
+  </picture>
+</a>
+
+<a href="https://github.com/shukang11/hexagrams-learning-web">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/hexagrams-learning-web-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/cards/hexagrams-learning-web-light.svg" />
+    <img alt="hexagrams-learning-web" src="./assets/cards/hexagrams-learning-web-light.svg" width="100%" />
+  </picture>
+</a>
 <!-- SHELF:END -->

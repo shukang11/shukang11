@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 104" width="840" height="104" role="img" aria-label="genealogy-app">
+  <defs>
+    <style>
+      .name { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 16px; font-weight: 600; fill: #2E3033; }
+      .zh { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14px; fill: #3F4449; }
+      .en { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #6E7479; }
+      .meta { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #4E6E58; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="839" height="103" rx="12" fill="#FAF8F3" stroke="#E5DFD1" stroke-width="1"/>
+  <circle cx="24" cy="31" r="3.5" fill="#4E6E58"/>
+  <text x="36" y="36" class="name">genealogy-app</text>
+  <text x="804" y="35" text-anchor="end" class="meta">TypeScript  ↗</text>
+  <text x="36" y="62" class="zh">单文件 family.toml 族谱编译器，输出离线 HTML 与 PDF</text>
+  <text x="36" y="84" class="en">Single-file TOML genealogy compiler.</text>
+</svg>
