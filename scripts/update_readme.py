@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Update the Workshop shelf in README.md using GitHub GraphQL API.
+"""Update the public project list in README.md using GitHub GraphQL API.
 
 Rules:
-- Only public, non-fork, non-archived source repositories owned by the user are counted.
-- Repositories currently pinned on the profile are skipped to avoid wasting showcase slots.
+- Only public, non-fork, non-archived source repositories owned by the user are shown.
+- Repositories currently pinned on the profile are skipped to avoid duplicate showcase slots.
 - Any eligible unpinned public source repo with stargazerCount >= star_threshold is promoted
-  to the top (sorted by stars desc, then pushedAt desc) and progressively replaces default items.
-- Remaining slots up to max_items are filled from shelf.json["defaults"] in order.
-- Overflow items (if any) are tucked inside a collapsible <details> block.
+  to the top (sorted by stars desc, then pushedAt desc) and progressively replaces defaults.
+- Remaining slots up to max_items are filled from shelf.json["defaults"] in order (public only).
+- Each repo's own GitHub description is used as the single source of truth.
 """
 
 from __future__ import annotations
@@ -49,9 +49,6 @@ query($login: String!) {
         isArchived
         stargazerCount
         pushedAt
-        primaryLanguage {
-          name
-        }
       }
     }
   }
@@ -87,21 +84,16 @@ def fetch_github_data(username: str, token: str) -> tuple[set[str], dict[str, di
     return pinned, repos
 
 
-def escape_cell(text: str) -> str:
-    return (text or "").replace("|", "\\|").replace("\n", " ").strip()
-
-
-def render_rows(items: list[dict]) -> str:
-    lines = [
-        "| 项目 | 简介 | 状态 |",
-        "| :--- | :--- | :---: |",
-    ]
-    for item in items:
-        if item["url"]:
-            name_col = f"[**`{item['repo']}`**]({item['url']})"
+def render_items(items: list[dict], threshold: int) -> str:
+    lines: list[str] = []
+    for r in items:
+        desc = (r.get("description") or "").replace("\n", " ").strip()
+        stars = r.get("stargazerCount", 0)
+        star_suffix = f" (`★ {stars}`)" if stars >= threshold else ""
+        if desc:
+            lines.append(f"- [**{r['name']}**]({r['url']}){star_suffix} — {desc}")
         else:
-            name_col = f"**`{item['repo']}`**"
-        lines.append(f"| {name_col} | {escape_cell(item['summary'])} | {item['status']} |")
+            lines.append(f"- [**{r['name']}**]({r['url']}){star_suffix}")
     return "\n".join(lines)
 
 
@@ -110,67 +102,40 @@ def build_shelf(config: dict, pinned: set[str], public_sources: dict[str, dict])
     threshold = int(config.get("star_threshold", 10))
     exclude = set(config.get("exclude_repos", []))
     defaults = config.get("defaults", [])
-    default_summaries = {d["repo"]: d["summary"] for d in defaults}
 
-    # 1. Eligible public source repos reaching the star threshold (excluding pinned & excluded)
-    promoted_raw = [
+    # 1. Eligible unpinned public source repos reaching the star threshold
+    promoted = [
         r
         for name, r in public_sources.items()
         if name not in pinned and name not in exclude and r["stargazerCount"] >= threshold
     ]
-    promoted_raw.sort(key=lambda r: (r["stargazerCount"], r.get("pushedAt") or ""), reverse=True)
+    promoted.sort(key=lambda r: (r["stargazerCount"], r.get("pushedAt") or ""), reverse=True)
 
     ordered: list[dict] = []
     seen: set[str] = set()
 
-    for r in promoted_raw:
-        name = r["name"]
-        ordered.append(
-            {
-                "repo": name,
-                "url": r["url"],
-                "summary": default_summaries.get(name) or r.get("description") or "—",
-                "status": f"`★ {r['stargazerCount']}`",
-            }
-        )
-        seen.add(name)
+    for r in promoted:
+        ordered.append(r)
+        seen.add(r["name"])
 
-    # 2. Fill remaining order from defaults (skipping already pinned or already promoted)
-    for d in defaults:
-        name = d["repo"]
+    # 2. Fill remaining order from defaults (public & unpinned only)
+    for entry in defaults:
+        name = entry if isinstance(entry, str) else entry["repo"]
         if name in seen or name in pinned or name in exclude:
             continue
         if name in public_sources:
-            r = public_sources[name]
-            stars = r["stargazerCount"]
-            ordered.append(
-                {
-                    "repo": name,
-                    "url": r["url"],
-                    "summary": d.get("summary") or r.get("description") or "—",
-                    "status": f"`★ {stars}`" if stars > 0 else "`Public`",
-                }
-            )
-        else:
-            ordered.append(
-                {
-                    "repo": name,
-                    "url": None,
-                    "summary": d.get("summary") or "—",
-                    "status": "`打磨中`",
-                }
-            )
-        seen.add(name)
+            ordered.append(public_sources[name])
+            seen.add(name)
 
     main_items = ordered[:max_items]
     overflow_items = ordered[max_items:]
 
-    parts = [render_rows(main_items)]
+    parts = [render_items(main_items, threshold)]
     if overflow_items:
         parts.append(
             "\n<details>\n"
-            f"<summary>展开其余 {len(overflow_items)} 个项目</summary>\n\n"
-            f"{render_rows(overflow_items)}\n"
+            f"<summary>更多项目 ({len(overflow_items)})</summary>\n\n"
+            f"{render_items(overflow_items, threshold)}\n"
             "</details>"
         )
     return "\n".join(parts)

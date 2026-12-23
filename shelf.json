@@ -6,21 +6,8 @@
     "shukang11"
   ],
   "defaults": [
-    {
-      "repo": "photo-cull",
-      "summary": "旅游回来面对 2000 张连拍时的救命暗房——AI 帮标糊片，删不删我说了算。"
-    },
-    {
-      "repo": "genealogy-app",
-      "summary": "用一份 `family.toml` 编译全家离线族谱——再也不用跟亲戚掰扯辈分。"
-    },
-    {
-      "repo": "hexagrams-learning-web",
-      "summary": "赛博起卦与周易研习站——遇事不决，先看一卦（仅供研习，不包灵验）。"
-    },
-    {
-      "repo": "novel-meta",
-      "summary": "长篇小说写作状态机——防止写到第 50 章，主角忘了自己第 3 章说过什么。"
-    }
+    "photo-cull",
+    "genealogy-app",
+    "hexagrams-learning-web"
   ]
 }
