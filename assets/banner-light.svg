@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 156" width="840" height="156" role="img" aria-label="ashu-k42 workshop banner">
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 24px; font-weight: 600; fill: #2E3033; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="839" height="155" rx="12" fill="#FAF8F3" stroke="#E5DFD1" stroke-width="1"/>
+  <!-- Soft subtle top accent -->
+  <rect x="36" y="114" width="768" height="1" fill="#4E6E58" fill-opacity="0.22"/>
+  <!-- Minimal Pine Leaf Mark -->
+  <g transform="translate(36, 34)">
+    <rect width="50" height="50" rx="13" fill="#EDE9DF" stroke="#4E6E58" stroke-opacity="0.25" stroke-width="1"/>
+    <path d="M16 34 C16 20 27 14 36 14 C36 25 29 36 16 34 Z" fill="#4E6E58"/>
+    <path d="M16 34 L29 21" stroke="#FAF8F3" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <!-- Title -->
+  <text x="104" y="66" class="title">ashu-k42</text>
+  <!-- Bottom Tags -->
+  <text x="36" y="137" class="mono" fill="#4E6E58">BYOS  ·  local-first  ·  human-in-the-loop</text>
+  <text x="804" y="137" text-anchor="end" class="mono" fill="#6E7479">shukang11</text>
+</svg>
